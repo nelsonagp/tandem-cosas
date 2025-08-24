@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Invitación - PICO PARK</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Bootswatch Sketchy Theme -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootswatch@5.3.3/dist/sketchy/bootstrap.min.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">PICO PARK Game</a>
+    </div>
+  </nav>
+
+  <div class="container mt-5">
+
+    <h1 class="text-center mb-4">🎮 Invitación al juego en línea</h1>
+
+    <!-- Tabs de idiomas -->
+    <ul class="nav nav-tabs" id="langTabs" role="tablist">
+      <li class="nav-item">
+        <button class="nav-link active" id="es-tab" data-bs-toggle="tab" data-bs-target="#es" type="button" role="tab">🇪🇸 Español</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" id="en-tab" data-bs-toggle="tab" data-bs-target="#en" type="button" role="tab">🇬🇧 English</button>
+      </li>
+      <li class="nav-item">
+        <button class="nav-link" id="jp-tab" data-bs-toggle="tab" data-bs-target="#jp" type="button" role="tab">🇯🇵 日本語</button>
+      </li>
+    </ul>
+
+    <!-- Contenido de las pestañas -->
+    <div class="tab-content border rounded p-4 bg-light" id="langTabsContent">
+
+      <!-- Español -->
+      <div class="tab-pane fade show active" id="es" role="tabpanel">
+        <h3>¡Únete a mi juego en línea de PICO PARK!</h3>
+        <p>Estoy organizando una partida en línea de <strong>PICO PARK</strong>, un divertido juego cooperativo donde la clave es el trabajo en equipo.</p>
+        <p>Esta es una <b>transmisión experimental</b>, es la primera vez que lo intento y espero que sea una experiencia divertida 😊.</p>
+        <p>👉 <a href="https://s.team/remoteplay/connect/XCoxxC" target="_blank" class="btn btn-danger btn-lg">Unirme ahora al juego 🎮</a></p>
+        <p>Si aún no tienes el juego, puedes obtener la <b>versión gratuita en Steam</b> aquí:</p>
+        <p><a href="https://store.steampowered.com/app/461040/PICO_PARKClassic_Edition/" target="_blank" class="btn btn-success">Obtener gratis en Steam</a></p>
+        <p class="mt-3 text-muted"><em>No necesitas conocimientos de idiomas. La idea es que, sepamos poco o mucho, intentemos superar juntos los desafíos del juego usando el chat de la fiesta en Tandem 🎤💬</em></p>
+      </div>
+
+      <!-- English -->
+      <div class="tab-pane fade" id="en" role="tabpanel">
+        <h3>Join my online PICO PARK game!</h3>
+        <p>I’m hosting an online session of <strong>PICO PARK</strong>, a fun cooperative game where teamwork is the key to victory.</p>
+        <p>This is an <b>experimental stream</b>, it’s my first time trying this and I hope it will be a fun experience 😊.</p>
+        <p>👉 <a href="https://s.team/remoteplay/connect/XCoxxC" target="_blank" class="btn btn-danger btn-lg">Join the game now 🎮</a></p>
+        <p>If you don’t have the game yet, you can get the <b>free edition on Steam</b> here:</p>
+        <p><a href="https://store.steampowered.com/app/461040/PICO_PARKClassic_Edition/" target="_blank" class="btn btn-success">Get it free on Steam</a></p>
+        <p class="mt-3 text-muted"><em>No language knowledge is required. Whether we know little or much, the idea is to solve challenges together using the Tandem party chat 🎤💬</em></p>
+      </div>
+
+      <!-- Japanese -->
+      <div class="tab-pane fade" id="jp" role="tabpanel">
+        <h3>オンライン PICO PARK ゲームに参加しよう！</h3>
+        <p>私は <strong>PICO PARK</strong> のオンラインセッションを開催します。協力して進める楽しいゲームで、チームワークが勝利のカギです。</p>
+        <p>これは<b>実験的な配信</b>で、初めての挑戦です。楽しい体験になれば嬉しいです 😊。</p>
+        <p>👉 <a href="https://s.team/remoteplay/connect/XCoxxC" target="_blank" class="btn btn-danger btn-lg">今すぐ参加 🎮</a></p>
+        <p>まだゲームを持っていない方は、<b>Steam で無料版</b>を入手できます：</p>
+        <p><a href="https://store.steampowered.com/app/461040/PICO_PARKClassic_Edition/" target="_blank" class="btn btn-success">Steamで無料入手</a></p>
+        <p class="mt-3 text-muted"><em>言語の知識は必要ありません。少しでも多くても、Tandemのパーティーチャットを使って一緒に挑戦を解決しましょう 🎤💬</em></p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <!-- Bootstrap Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- Script para detectar idioma -->
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      let userLang = navigator.language || navigator.userLanguage;
+      userLang = userLang.substring(0,2).toLowerCase(); // solo "es", "en", "ja"
+
+      let tabToShow = "es"; // por defecto español
+      if (userLang === "en") tabToShow = "en";
+      else if (userLang === "ja") tabToShow = "jp";
+
+      // activar tab automáticamente
+      let triggerEl = document.querySelector(`#${tabToShow}-tab`);
+      if (triggerEl) {
+        let tab = new bootstrap.Tab(triggerEl);
+        tab.show();
+      }
+    });
+  </script>
+</body>
+</html>
